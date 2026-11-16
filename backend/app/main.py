@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.redis_client import get_redis
 from app.db.session import get_db
-from app.routers import auth
+from app.routers import auth, catalog, public
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,7 +38,7 @@ async def log_requests(request: Request, call_next):
 
 
 api = APIRouter(prefix="/api/v1")
-for module in (auth,):
+for module in (auth, catalog, public):
     api.include_router(module.router)
 app.include_router(api)
 
